@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Windows 7 Ultimate - Архив Инцидента (2012)</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; }
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle at center, #1e5799 0%, #091d34 100%);
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            overflow: hidden; height: 100vh; transition: background 0.6s;
+        }
+        .crt {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+            background-size: 100% 3px; pointer-events: none; z-index: 9999;
+        }
+
+        /* Экран входа Windows 7 */
+        #login-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #2b6cb0 0%, #0d253f 100%);
+            z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+        }
+        .avatar-box {
+            width: 90px; height: 90px; border: 3px solid rgba(255,255,255,0.7); border-radius: 8px;
+            background: #111; display: flex; align-items: center; justify-content: center; font-size: 45px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6); margin-bottom: 12px;
+        }
+        .login-btn {
+            background: rgba(255,255,255,0.2); border: 1px solid #fff; color: #fff;
+            padding: 8px 24px; border-radius: 4px; font-size: 14px; cursor: pointer; margin-top: 10px;
+        }
+        .login-btn:hover { background: rgba(255,255,255,0.35); }
+
+        /* Иконки рабочего стола */
+        .desktop { padding: 20px; display: flex; flex-direction: column; gap: 25px; width: 115px; }
+        .icon {
+            display: flex; flex-direction: column; align-items: center;
+            color: white; text-align: center; font-size: 12px; cursor: pointer;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .icon-box {
+            width: 46px; height: 46px; background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.4); border-radius: 6px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 5px;
+        }
+        .icon:hover .icon-box { background: rgba(255,255,255,0.3); }
+
+        /* Окна Windows 7 Aero */
+        .win7 {
+            display: none; position: absolute;
+            background: rgba(220, 235, 250, 0.94);
+            border: 1px solid #1c4b82; border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.75); z-index: 10; overflow: hidden;
+        }
+        .title-bar {
+            background: linear-gradient(180deg, #4b89dc 0%, #2a5a9e 100%);
+            color: white; font-size: 13px; padding: 6px 10px;
+            display: flex; justify-content: space-between; align-items: center; cursor: move;
+        }
+        .close-btn {
+            background: #d9534f; color: white; border: 1px solid #fff; border-radius: 3px;
+            width: 24px; height: 20px; text-align: center; line-height: 16px; cursor: pointer; font-weight: bold;
+        }
+
+        /* Skype 2012 */
+        #win-skype { top: 45px; left: 140px; width: 460px; }
+        .skype-chat {
+            background: #fff; margin: 10px; padding: 10px; height: 210px;
+            overflow-y: auto; border: 1px solid #b0c4de; font-size: 13px; user-select: text;
+        }
+        .skype-replies { margin: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .s-btn {
+            background: #e6f2ff; border: 1px solid #00aff0; color: #005580;
+            padding: 6px 10px; border-radius: 4px; cursor: pointer; text-align: left; font-size: 12px;
+        }
+        .s-btn:hover { background: #cce6ff; }
+
+        /* Мини-игра в духе Geometry Dash */
+        #win-gd { top: 110px; left: 220px; width: 400px; }
+        .gd-screen { background: #111; color: #0f0; padding: 15px; text-align: center; font-family: "Courier New", monospace; }
+        .bar-bg { width: 100%; height: 22px; background: #222; border: 1px solid #555; margin: 15px 0; }
+        .bar-fill { width: 0%; height: 100%; background: #00ff66; transition: width 0.08s; }
+
+        /* Панель задач */
+        .taskbar {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 34px;
+            background: rgba(15, 35, 60, 0.9); border-top: 1px solid rgba(255,255,255,0.3);
+            display: flex; align-items: center; justify-content: space-between; padding: 0 12px; color: white; font-size: 12px; z-index: 100;
+        }
+        #ut-box {
+            display: none; position: fixed; bottom: 50px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 600px; background: #000; border: 4px solid #fff;
+            color: #fff; font-family: "Courier New", monospace; font-size: 16px; padding: 15px; z-index: 500;
+        }
+        body.nightmare { background: #140000; }
+    </style>
+</head>
+<body>
+    <div class="crt"></div>
+
+    <!-- Экран входа в Windows 7 -->
+    <div id="login-screen">
+        <div class="avatar-box">🟨</div>
+        <div style="font-size: 20px; font-weight: bold;">SmileMaker_2012</div>
+        <div style="font-size: 12px; color: #cce0ff;">Огайо, США | 16 октября 2012 г.</div>
+        <button class="login-btn" onclick="loginWin7()">Войти в систему</button>
+    </div>
+
+    <!-- Рабочий стол -->
+    <div class="desktop">
+        <div class="icon" onclick="openWin('win-skype')"><div class="icon-box" style="color:#00aff0;">☁️</div><span>Skype (1)</span></div>
+        <div class="icon" id="gd-icon" style="display:none;" onclick="openWin('win-gd')">
+            <div class="icon-box" style="border-color:#ffcc00;">🟨</div>
+            <span>SMILE_DASH.exe</span>
+        </div>
+        <div class="icon" id="scp-icon" style="display:none;" onclick="openWin('win-scp')">
+            <div class="icon-box" style="border-color:red; color:red;">☣️</div>
+            <span style="color:#ff6666; font-weight:bold;">SCP-1994-OH</span>
+        </div>
+    </div>
+    <!-- Окно 1: Живой Skype 2012 -->
+    <div class="win7" id="win-skype">
+        <div class="title-bar" onmousedown="drag(event, 'win-skype')">
+            <span>☁️ Skype™ - Чат с: unknown_98 (Tommy_98)</span>
+            <div class="close-btn" onclick="closeWin('win-skype')">X</div>
+        </div>
+        <div class="skype-chat" id="skype-box"></div>
+        <div class="skype-replies" id="skype-replies"></div>
+    </div>
+
+    <!-- Окно 2: Проклятая игра в стиле Geometry Dash -->
+    <div class="win7" id="win-gd">
+        <div class="title-bar" onmousedown="drag(event, 'win-gd')">
+            <span>🟨 SMILE_DASH.exe (Build 1994-2016)</span>
+            <div class="close-btn" onclick="closeWin('win-gd')">X</div>
+        </div>
+        <div class="gd-screen">
+            <p id="gd-status">УРОВЕНЬ: КОРИДОР ОАКРИДЖА</p>
+            <div class="bar-bg"><div class="bar-fill" id="gd-bar"></div></div>
+            <p id="gd-pct" style="font-size: 22px; font-weight: bold;">0%</p>
+            <button class="login-btn" id="gd-btn" onclick="playDash()">[ ПРЫЖОК ]</button>
+        </div>
+    </div>
+
+    <!-- Окно 3: Секретный отчёт SCP -->
+    <div class="win7" id="win-scp" style="top: 90px; left: 170px; width: 480px;">
+        <div class="title-bar" style="background: #660000;">
+            <span>☣️ ПЕРЕХВАТ ФОНДА SCP // ДЕЛО №1994-OH</span>
+            <div class="close-btn" onclick="closeWin('win-scp')">X</div>
+        </div>
+        <div style="padding: 15px; background: #111; color: #ddd; font-family: 'Courier New', monospace; font-size: 13px;">
+            <p><strong style="color:red;">СТАТУС: НАРУШЕНИЕ УСЛОВИЙ СОДЕРЖАНИЯ (2017)</strong></p>
+            <p>Сущность (известная как Cartoon Cat / «Инцидент Тролля») использовала старые мессенджеры (ICQ 1998, Skype 2012) и браузерные игры для захвата новых носителей.</p>
+            <p style="color:#ff5555;">Если вы прошли оба архива (1998 и 2012) — он уже запомнил ваш IP-адрес. Закройте вкладку немедленно.</p>
+        </div>
+    </div>
+
+    <div id="ut-box"><p id="ut-text"></p><p style="font-size:11px; color:#888;">[ Кликни по окну ]</p></div>
+
+    <div class="taskbar">
+        <div style="font-weight:bold;">🔵 Пуск | Windows 7 Ultimate</div>
+        <div>03:44 | 16.10.2012</div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function beep(freq, dur) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle'; osc.frequency.value = freq; gain.gain.value = 0.06;
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); setTimeout(() => osc.stop(), dur);
+        }
+
+        function loginWin7() {
+            beep(523, 150); setTimeout(() => beep(659, 200), 150);
+            document.getElementById('login-screen').style.display = 'none';
+            setTimeout(() => {
+                openWin('win-skype');
+                addSkypeMsg("unknown_98", "привет :) я нашёл твой ник на форуме про заброшенный ТЦ «Оакридж».", "#0078d7");
+                setSkypeReplies([
+                    { text: "Кто ты? Откуда у тебя мой скайп?", next: 1 },
+                    { text: "Ты про тот торговый центр из 90-х?", next: 1 }
+                ]);
+            }, 1000);
+        }
+
+        let topZ = 20;
+        function openWin(id) { const w = document.getElementById(id); w.style.display = 'block'; w.style.zIndex = ++topZ; }
+        function closeWin(id) { document.getElementById(id).style.display = 'none'; }
+
+        function addSkypeMsg(sender, text, color, creepy = false) {
+            beep(700, 90);
+            const box = document.getElementById('skype-box');
+            const p = document.createElement('p');
+            p.style.margin = '5px 0';
+            if (creepy) p.innerHTML = `<b style="color:${color}">${sender}:</b> <span style="background:#ffcccc; font-family:monospace; font-weight:bold;">${text}</span>`;
+            else p.innerHTML = `<b style="color:${color}">${sender}:</b> ${text}`;
+            box.appendChild(p);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function setSkypeReplies(opts) {
+            const box = document.getElementById('skype-replies');
+            box.innerHTML = '';
+            opts.forEach(o => {
+                const btn = document.createElement('button');
+                btn.className = 's-btn'; btn.innerText = "> " + o.text;
+                btn.onclick = () => nextSkype(o.text, o.next);
+                box.appendChild(btn);
+            });
+        }
+
+        function nextSkype(userText, stage) {
+            addSkypeMsg("SmileMaker_2012 (Вы)", userText, "#333");
+            document.getElementById('skype-replies').innerHTML = '<div style="font-size:11px; color:#888;">unknown_98 печатает...</div>';
+
+            if (stage === 1) {
+                setTimeout(() => {
+                    addSkypeMsg("unknown_98", "меня звали Томми. в 1998 году я зашёл в ту подсобку. теперь я живу в сети.", "#0078d7");
+                    setSkypeReplies([
+                        { text: "Хватит шутить, это не смешно.", next: 2 },
+                        { text: "Что тебе нужно?", next: 2 }
+                    ]);
+                }, 1400);
+            } else if (stage === 2) {
+                setTimeout(() => {
+                    addSkypeMsg("unknown_98", "Шаг 1: прими файл SMILE_DASH.exe. Шаг 2: дойди до 100%. Шаг 3: обернись. :)", "#000", true);
+                    document.getElementById('skype-replies').innerHTML = '<div style="color:red; font-weight:bold; font-size:12px;">Файл SMILE_DASH.exe загружен на Рабочий стол!</div>';
+                    document.getElementById('gd-icon').style.display = 'flex';
+                    beep(180, 400);
+                }, 1500);
+            }
+        }
+
+        let pct = 0;
+        function playDash() {
+            pct += 25;
+            beep(300 + pct * 4, 80);
+            document.getElementById('gd-bar').style.width = pct + '%';
+            document.getElementById('gd-pct').innerText = pct + '%';
+
+            if (pct === 75) {
+                document.getElementById('gd-status').innerText = "ОН ТЯНЕТ ДЛИННЫЕ РУКИ ИЗ ЭКРАНА!";
+                document.getElementById('gd-status').style.color = "red";
+                document.getElementById('gd-bar').style.background = "red";
+            }
+            if (pct >= 100) {
+                document.getElementById('gd-btn').style.display = 'none';
+                document.getElementById('gd-status').innerText = "100% — ЛОВУШКА ЗАХЛОПНУЛАСЬ";
+                startFinal();
+            }
+        }
+
+        const finalLines = [
+            "* 100%... Ты прошёл весь путь от 1994 до 2017 года.",
+            "* Сначала была старая кассета, потом ICQ, теперь эта игра.",
+            "* Фонд SCP пытается удалить эти страницы, но ты сам открыл их.",
+            "* Спасибо, что выпустил меня. Увидимся в темноте. :)"
+        ];
+        let step = 0;
+
+        function startFinal() {
+            beep(110, 800);
+            document.body.classList.add('nightmare');
+            document.getElementById('scp-icon').style.display = 'flex';
+            const box = document.getElementById('ut-box');
+            box.style.display = 'block';
+            document.getElementById('ut-text').innerText = finalLines;
+            box.onclick = () => {
+                step++;
+                if (step < finalLines.length) {
+                    beep(220, 90);
+                    document.getElementById('ut-text').innerText = finalLines[step];
+                } else {
+                    box.style.display = 'none';
+                    openWin('win-scp');
+                }
+            };
+        }
+
+        function drag(e, id) {
+            const win = document.getElementById(id); win.style.zIndex = ++topZ;
+            let sx = e.clientX - win.getBoundingClientRect().left, sy = e.clientY - win.getBoundingClientRect().top;
+            function move(ev) { win.style.left = ev.pageX - sx + 'px'; win.style.top = ev.pageY - sy + 'px'; }
+            document.addEventListener('mousemove', move);
+            document.onmouseup = () => { document.removeEventListener('mousemove', move); document.onmouseup = null; };
+        }
+    </script>
+</body>
+</html>
